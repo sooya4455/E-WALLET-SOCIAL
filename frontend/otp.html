@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Verifikasi Keamanan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style data-purpose="custom-styles">
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f8fafc; /* Very light blue-gray background to match the image slightly */
+    }
+    .otp-input:focus {
+      border-color: #046c4e; /* Dark green focus */
+      box-shadow: 0 0 0 1px #046c4e;
+    }
+  </style>
+  <script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-green': '#046c4e',
+            'brand-green-dark': '#03543f',
+            'brand-blue': '#1d4ed8',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+<!-- BEGIN: Mobile Container -->
+<div class="mobile-container w-[414px] h-[844px] bg-white rounded-[40px] overflow-hidden border-8 border-slate-800 shadow-2xl relative flex flex-col">
+  <!-- BEGIN: Main Content Area -->
+  <main class="flex-1 overflow-y-auto no-scrollbar flex flex-col h-full">
+  <!-- BEGIN: Header -->
+  <header class="flex items-center px-6 py-4">
+    <button id="back-btn" aria-label="Kembali" class="text-brand-green mr-4 focus:outline-none">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+    <h1 class="text-lg font-semibold text-brand-green">Verifikasi</h1>
+  </header>
+  <!-- END: Header -->
+  
+  <!-- BEGIN: ContentArea -->
+  <div class="flex-1 px-6 pb-6 flex flex-col items-center">
+    <!-- Illustration -->
+    <div class="mt-8 mb-6 w-32 h-32 rounded-full bg-blue-50 flex items-center justify-center overflow-hidden">
+      <img alt="Security Illustration" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcxF3VLLPWZITjhFUsjEhzSloO8XBBrW9J-M_9CIvzOAn9BCQI5Mp9Hj6h_oFNNF15zEXBT-EQH505gdf6SrsPCA9tVSxL6mB_-K9N6xbA5S0D-BsviTgiinJIgSzS_qdJS2GaB8FnBeENloQMSMdDOIJXXl8smRYsQAk4PHHgPOgB7UbfkGwFQBg5jKEUk5EuZSiHlQpLeQIN0giXsjoTlO_CiYvzYP3sNRJFjkS8B1lIRXV5vBTrQA53U44qUPwTEeXfXDhtWpnf" style="clip-path: circle(50% at 50% 50%);"/>
+    </div>
+    
+    <!-- Text Content -->
+    <h2 class="text-2xl font-bold text-gray-900 mb-2">Verifikasi Keamanan</h2>
+    <p class="text-sm text-gray-500 text-center mb-8 px-4">
+      Masukkan kode OTP yang telah dikirimkan ke nomor Anda <span id="phone-display" class="font-semibold text-gray-900">+62 812 **** 9012</span>
+    </p>
+    
+    <!-- Error message container (hidden by default) -->
+    <div id="otp-error-alert" class="hidden w-full bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg p-3 mb-4">
+      <p id="otp-error-message">Kode OTP salah atau kedaluwarsa.</p>
+    </div>
+
+    <!-- BEGIN: OTP Inputs -->
+    <div id="otp-container" class="flex justify-between w-full mb-6 gap-2">
+      <input aria-label="Digit 1" class="otp-input w-12 h-14 text-center text-xl font-bold border border-gray-300 rounded-lg shadow-sm focus:ring-0 focus:outline-none transition-colors" maxlength="1" type="text" pattern="[0-9]*" inputmode="numeric"/>
+      <input aria-label="Digit 2" class="otp-input w-12 h-14 text-center text-xl font-bold border border-gray-300 rounded-lg shadow-sm focus:ring-0 focus:outline-none transition-colors" maxlength="1" type="text" pattern="[0-9]*" inputmode="numeric"/>
+      <input aria-label="Digit 3" class="otp-input w-12 h-14 text-center text-xl font-bold border border-gray-300 rounded-lg shadow-sm focus:ring-0 focus:outline-none transition-colors" maxlength="1" type="text" pattern="[0-9]*" inputmode="numeric"/>
+      <input aria-label="Digit 4" class="otp-input w-12 h-14 text-center text-xl font-bold border border-gray-300 rounded-lg shadow-sm focus:ring-0 focus:outline-none transition-colors" maxlength="1" type="text" pattern="[0-9]*" inputmode="numeric"/>
+      <input aria-label="Digit 5" class="otp-input w-12 h-14 text-center text-xl font-bold border border-gray-300 rounded-lg shadow-sm focus:ring-0 focus:outline-none transition-colors" maxlength="1" type="text" pattern="[0-9]*" inputmode="numeric"/>
+      <input aria-label="Digit 6" class="otp-input w-12 h-14 text-center text-xl font-bold border border-gray-300 rounded-lg shadow-sm focus:ring-0 focus:outline-none transition-colors" maxlength="1" type="text" pattern="[0-9]*" inputmode="numeric"/>
+    </div>
+    <!-- END: OTP Inputs -->
+    
+    <!-- Resend Code -->
+    <div class="text-center mb-8">
+      <p class="text-xs text-gray-500 mb-1">Tidak menerima kode?</p>
+      <button id="resend-btn" class="text-sm font-semibold text-brand-blue focus:outline-none">Kirim Ulang</button>
+      <p id="timer-display" class="text-xs text-gray-400 italic mt-1">Tersedia dalam 01:54</p>
+    </div>
+    
+    <!-- Action Button -->
+    <button id="verify-btn" class="w-full bg-brand-green hover:bg-brand-green-dark text-white font-semibold py-3.5 px-4 rounded-xl flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-green disabled:opacity-70 disabled:cursor-not-allowed">
+      <span id="btn-text">Verifikasi</span>
+      <svg id="btn-icon" class="h-5 w-5 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <svg id="btn-spinner" class="hidden animate-spin h-5 w-5 ml-2 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+    </button>
+    
+    <!-- Security Notice -->
+    <div class="flex items-center justify-center mt-6 text-xs text-gray-500">
+      <svg class="h-3 w-3 mr-1 text-gray-400" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+        <path clip-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" fill-rule="evenodd"></path>
+      </svg>
+      Keamanan data Anda terjamin oleh Amanah Rakyat
+    </div>
+    
+    <!-- Help Link -->
+    <div class="mt-auto pt-6">
+      <button class="flex items-center text-xs font-semibold text-brand-green bg-blue-50 px-4 py-2 rounded-full focus:outline-none">
+        <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        Bantuan Masalah Kode
+      </button>
+    </div>
+  </div>
+  <!-- END: ContentArea -->
+  </main>
+</div>
+<!-- END: Mobile Container -->
+<script src="js/auth.js"></script>
+</body>
+</html>

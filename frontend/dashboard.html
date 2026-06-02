@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>E-Wallet Social - Beranda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0B4A34',
+            secondary: '#1A6348',
+            brand: '#0D5F4D',
+            background: '#F8F9FB',
+            card: '#FFFFFF',
+            textMain: '#1A202C',
+            textSub: '#718096',
+            accentBansos: '#FFEED9',
+            iconBansos: '#D97706',
+            accentReceh: '#E1EFFF',
+            iconReceh: '#2563EB',
+            navInactive: '#718096',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style data-purpose="custom-utilities">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8F9FB; /* Light background matching the design */
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* Hide scrollbar for clean app-like feel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* iPhone frame simulation for presentation if needed, but styling for full width mobile */
+    .mobile-container {
+      width: 414px;
+      height: 844px;
+      margin: 0 auto;
+      background-color: #F8F9FB;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      overflow: hidden;
+      border: 8px solid #1e293b;
+      border-radius: 40px;
+    }
+  </style>
+  <!-- Using FontAwesome for icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+<!-- BEGIN: Main App Container -->
+<div class="mobile-container flex flex-col no-scrollbar" data-purpose="app-layout">
+  <!-- BEGIN: Header -->
+  <header class="pt-8 pb-4 px-6 bg-[#F8F9FB] z-10 shrink-0 border-b border-gray-50" data-purpose="top-header">
+    <div class="flex justify-between items-center mb-6">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-wallet text-brand text-xl"></i>
+        <h1 class="text-brand font-bold text-lg tracking-wide">E-WALLET SOCIAL</h1>
+      </div>
+      <a href="notifikasi.html" id="notification-btn" aria-label="Notifications" class="relative p-2 text-gray-600 hover:text-gray-800 transition-colors block">
+        <i class="fa-regular fa-bell text-xl"></i>
+        <!-- Unread badge -->
+        <span id="unread-badge" class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full"></span>
+      </a>
+    </div>
+    
+    <!-- BEGIN: User Profile Summary -->
+    <div class="flex justify-between items-center">
+      <div>
+        <p class="text-sm text-textSub mb-1 flex items-center gap-1.5 flex-wrap">
+          <span id="greeting-text">Halo, Selamat Pagi</span>
+          <span id="user-role" class="bg-emerald-100 text-emerald-800 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Penerima Manfaat</span>
+        </p>
+        <h2 id="user-name" class="text-primary font-bold text-xl uppercase">Penerima Manfaat</h2>
+      </div>
+      <div id="user-avatar" class="w-12 h-12 bg-emerald-200 rounded-full flex items-center justify-center text-primary font-bold shadow-sm">
+        PM
+      </div>
+    </div>
+    <!-- END: User Profile Summary -->
+  </header>
+  <!-- END: Header -->
+  
+  <!-- BEGIN: Main Content Area -->
+  <main class="flex-1 overflow-y-auto px-6 pb-28 no-scrollbar" data-purpose="main-content">
+    <!-- BEGIN: Balance Card -->
+    <section class="bg-primary rounded-2xl p-5 mb-8 shadow-md relative overflow-hidden" data-purpose="balance-card">
+      <div class="flex justify-between items-start mb-2 relative z-10">
+        <p class="text-white/90 text-sm font-medium">Total Saldo Amanah</p>
+      </div>
+      <div class="mb-1 relative z-10">
+        <h3 id="wallet-balance" class="text-white font-bold text-3xl tracking-tight">Rp 0</h3>
+      </div>
+      <p class="text-white/80 text-xs mb-6 relative z-10">Tersedia untuk ditarik sewaktu-waktu</p>
+      
+      <!-- BEGIN: Action Buttons -->
+      <div class="flex gap-3 relative z-10">
+        <a href="topup_tarik.html?tab=topup" id="topup-btn" class="flex-1 bg-secondary hover:bg-brand transition-colors text-white py-3 rounded-xl flex justify-center items-center gap-2 font-medium text-sm">
+          <i class="fa-solid fa-circle-plus"></i>
+          Top Up
+        </a>
+        <a href="topup_tarik.html?tab=tarik" id="withdraw-btn" class="flex-1 bg-[#1A5C45] hover:bg-[#144A37] transition-colors text-white py-3 rounded-xl flex justify-center items-center gap-2 font-medium text-sm border border-white/10">
+          <i class="fa-solid fa-money-bill-transfer"></i>
+          Tarik Saldo
+        </a>
+      </div>
+      <!-- END: Action Buttons -->
+      
+      <!-- Subtle background pattern for card -->
+      <div class="absolute -right-10 -top-10 w-40 h-40 bg-white opacity-5 rounded-full blur-2xl"></div>
+    </section>
+    <!-- END: Balance Card -->
+    
+    <!-- BEGIN: Primary Services (Layanan Utama) -->
+    <section class="mb-8" data-purpose="services-section">
+      <h3 class="font-bold text-gray-800 text-base mb-4">Layanan Utama</h3>
+      <div class="grid grid-cols-2 gap-4">
+        <!-- Bansos Service Card -->
+        <a href="bansos.html" class="bg-card rounded-2xl p-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] flex flex-col items-center text-center hover:shadow-[0_4px_15px_rgba(0,0,0,0.06)] transition-shadow">
+          <div class="w-14 h-14 bg-accentBansos rounded-full flex items-center justify-center mb-3">
+            <i class="fa-solid fa-hand-holding-heart text-iconBansos text-2xl"></i>
+          </div>
+          <h4 class="font-semibold text-gray-800 text-sm mb-1">Bansos</h4>
+          <p class="text-xs text-textSub leading-tight">Cek bantuan sosial Anda</p>
+        </a>
+        
+        <!-- Receh Service Card -->
+        <a href="tabungan.html" class="bg-card rounded-2xl p-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] flex flex-col items-center text-center hover:shadow-[0_4px_15px_rgba(0,0,0,0.06)] transition-shadow">
+          <div class="w-14 h-14 bg-accentReceh rounded-full flex items-center justify-center mb-3">
+            <i class="fa-solid fa-piggy-bank text-iconReceh text-2xl"></i>
+          </div>
+          <h4 class="font-semibold text-gray-800 text-sm mb-1">Receh</h4>
+          <p class="text-xs text-textSub leading-tight">Tabungan sisa belanja</p>
+        </a>
+      </div>
+    </section>
+    <!-- END: Primary Services -->
+    
+    <!-- BEGIN: Financial Education Section -->
+    <section class="bg-[#F0F7F9] rounded-2xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] mb-8 flex items-center justify-between" data-purpose="education-section">
+      <div class="flex-1 pr-4">
+        <h4 class="text-brand font-medium text-sm mb-1">Edukasi Keuangan</h4>
+        <p id="edu-teaser" class="text-gray-700 text-xs mb-3 leading-relaxed">Cara mengelola bansos agar cukup untuk sebulan.</p>
+        <a href="edukasi.html" class="text-brand text-xs font-medium flex items-center gap-1 hover:underline">
+          Baca Selengkapnya <i class="fa-solid fa-chevron-right text-[10px]"></i>
+        </a>
+      </div>
+      <div class="w-[80px] h-[80px] rounded-xl overflow-hidden shadow-sm flex-shrink-0">
+        <img alt="Financial Education" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnXceUhUjzbjZ3rblPOC7rh9heJBvRwR19r691YZqtI2GEl3drxmRHU6aa6ATv0bVKLnC60FfdPF-_EevQKHkHZzpLlm1zcMlnKwBHzi7hD_6CDzwObyvtLnF_pcl3xuwkpB0T-MLUg3vuS36PBhXPk_rP6PuvPjNuv6vHj9y_9Y0qFRF52nUTaMJ6j_jwRpV8hBUfTj7hfU3y6If9OFVF9Bmq1T24JXhBEXE34foR7Upx-q2r_kUcUjuqPxJaQyCKcJAKHcf1aqFd"/>
+      </div>
+    </section>
+    <!-- END: Financial Education Section -->
+
+    <!-- BEGIN: RiwayatTerakhirSection (Integrated from Option 1) -->
+    <section class="mb-8" data-purpose="history-section">
+      <div class="flex justify-between items-end mb-4">
+        <h3 class="font-bold text-gray-800 text-base">Riwayat Terakhir</h3>
+        <a class="text-brand text-sm font-semibold hover:underline" href="transaksi.html">Lihat Semua</a>
+      </div>
+      <div id="recent-transactions-list" class="space-y-3">
+        <!-- Will be populated by JS -->
+        <p class="text-xs text-textSub text-center py-4">Belum ada transaksi</p>
+      </div>
+    </section>
+    <!-- END: RiwayatTerakhirSection -->
+  </main>
+  <!-- END: Main Content Area -->
+  
+  <!-- BEGIN: Bottom Navigation -->
+  <nav class="absolute bottom-0 left-0 right-0 w-full bg-white border-t border-gray-100 px-6 py-2 pb-6 z-50" data-purpose="bottom-nav">
+    <div class="flex justify-between items-center h-16">
+      <!-- Active Tab: Beranda -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-primary relative" href="dashboard.html">
+        <div class="bg-primary/10 w-full h-full absolute rounded-xl scale-90 top-0 left-0 transition-transform"></div>
+        <div class="bg-primary w-14 h-9 rounded-full flex items-center justify-center z-10 mb-1">
+          <i class="fa-solid fa-house text-white"></i>
+        </div>
+        <span class="text-[10px] font-semibold z-10">Beranda</span>
+      </a>
+      
+      <!-- Inactive Tab: Bansos -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-navInactive hover:text-primary transition-colors" href="bansos.html">
+        <i class="fa-solid fa-hand-holding-heart text-xl mb-1"></i>
+        <span class="text-[10px] font-medium">Bansos</span>
+      </a>
+      
+      <!-- Inactive Tab: Receh -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-navInactive hover:text-primary transition-colors" href="tabungan.html">
+        <i class="fa-solid fa-piggy-bank text-xl mb-1"></i>
+        <span class="text-[10px] font-medium">Receh</span>
+      </a>
+      
+      <!-- Inactive Tab: Profil -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-navInactive hover:text-primary transition-colors" href="profil.html">
+        <i class="fa-regular fa-user text-xl mb-1"></i>
+        <span class="text-[10px] font-medium">Profil</span>
+      </a>
+    </div>
+  </nav>
+  <!-- END: Bottom Navigation -->
+</div>
+<!-- END: Main App Container -->
+<script src="js/app.js"></script>
+</body>
+</html>

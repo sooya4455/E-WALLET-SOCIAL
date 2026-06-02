@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>E-Wallet Social - Edukasi Keuangan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style data-purpose="custom-fonts">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+    }
+    .mobile-container {
+      max-width: 414px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background-color: #F8FAFC;
+      box-shadow: 0 0 20px rgba(0,0,0,0.05);
+      padding-bottom: 80px; /* Space for bottom nav */
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+  <script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0B4A34',
+            brand: '#0D5F4D',
+            navInactive: '#718096',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+<!-- BEGIN: Mobile Container -->
+<div class="mobile-container w-full h-[844px] overflow-y-auto no-scrollbar relative border-8 border-slate-800 rounded-[40px]">
+  
+  <!-- BEGIN: Header -->
+  <header class="flex justify-between items-center px-6 py-5 bg-[#F8FAFC] sticky top-0 z-10" data-purpose="top-navigation">
+    <div class="flex items-center gap-4">
+      <a href="dashboard.html" class="text-slate-700 hover:text-slate-900 transition-colors">
+        <i class="fa-solid fa-arrow-left text-xl"></i>
+      </a>
+      <div>
+        <h1 class="text-lg font-bold text-slate-800 leading-tight">Edukasi Keuangan</h1>
+      </div>
+    </div>
+  </header>
+  <!-- END: Header -->
+  
+  <!-- BEGIN: Main Content Area -->
+  <main class="flex-1 px-6 pb-24" data-purpose="main-content">
+    
+    <!-- BEGIN: Progress Belajar -->
+    <section class="bg-white rounded-2xl p-4 mb-6 shadow-sm border border-gray-100" id="edu-progress-container">
+      <div class="flex items-center gap-2 mb-3">
+        <i class="fa-solid fa-graduation-cap text-[#064E3B] text-lg"></i>
+        <h3 class="font-bold text-[#064E3B] text-sm">Progres Belajar Anda</h3>
+      </div>
+      <div class="flex justify-between text-xs font-bold text-gray-700 mb-2">
+        <span>Modul Diselesaikan</span>
+        <span id="edu-progress-text">0 / 0 (0%)</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-2.5">
+        <div id="edu-progress-bar" class="bg-[#064E3B] h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </section>
+    <!-- END: Progress Belajar -->
+
+    <h2 class="text-sm font-bold text-gray-800 mb-3">Daftar Modul</h2>
+    
+    <div id="edu-modules-list" class="space-y-4">
+      <!-- Modules injected by app.js -->
+    </div>
+  </main>
+  <!-- END: Main Content Area -->
+  
+  <!-- BEGIN: Bottom Navigation -->
+  <nav class="fixed bottom-0 left-0 right-0 max-w-[414px] mx-auto bg-white border-t border-gray-100 px-6 py-2 pb-6 z-50 rounded-t-3xl shadow-[0_-5px_15px_-10px_rgba(0,0,0,0.1)]">
+    <div class="flex justify-between items-center h-16">
+      <!-- Inactive Tab: Beranda -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-navInactive hover:text-primary transition-colors" href="dashboard.html">
+        <i class="fa-solid fa-house text-lg mb-1"></i>
+        <span class="text-[10px] font-medium">Beranda</span>
+      </a>
+      
+      <!-- Inactive Tab: Bansos -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-navInactive hover:text-primary transition-colors" href="bansos.html">
+        <i class="fa-solid fa-hand-holding-heart text-lg mb-1"></i>
+        <span class="text-[10px] font-medium">Bansos</span>
+      </a>
+      
+      <!-- Inactive Tab: Receh -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-navInactive hover:text-primary transition-colors" href="tabungan.html">
+        <i class="fa-solid fa-piggy-bank text-lg mb-1"></i>
+        <span class="text-[10px] font-medium">Receh</span>
+      </a>
+      
+      <!-- Inactive Tab: Profil -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-navInactive hover:text-primary transition-colors" href="profil.html">
+        <i class="fa-regular fa-user text-lg mb-1"></i>
+        <span class="text-[10px] font-medium">Profil</span>
+      </a>
+    </div>
+  </nav>
+  <!-- END: Bottom Navigation -->
+</div>
+<!-- END: Mobile Container -->
+<script src="js/app.js"></script>
+</body>
+</html>

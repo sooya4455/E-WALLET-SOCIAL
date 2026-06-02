@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <title>E-WALLET SOCIAL - Pendaftaran Akun</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style data-purpose="custom-fonts">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f0f4f8; /* Light grayish blue background */
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-green': '#004d40',
+            'brand-green-dark': '#00332a',
+            'brand-blue': '#0056b3',
+            'input-bg': '#f8fafc',
+            'badge-bg': '#eef2ff',
+            'text-dark': '#1e293b',
+            'text-muted': '#64748b',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+<!-- BEGIN: Mobile Container -->
+<div class="mobile-container w-[414px] h-[844px] bg-white rounded-[40px] overflow-hidden border-8 border-slate-800 shadow-2xl relative flex flex-col">
+  <!-- Top Background Decoration (Subtle light blue at top) -->
+  <div class="absolute top-0 left-0 right-0 h-32 bg-slate-50 z-0"></div>
+  <!-- BEGIN: MainContainer -->
+  <main class="relative z-10 px-6 pt-10 pb-8 flex flex-col flex-1 overflow-y-auto no-scrollbar h-full" data-purpose="registration-card">
+    <!-- BEGIN: HeaderSection -->
+    <header class="mb-6">
+      <!-- Logo -->
+      <div class="flex items-center gap-2 mb-6">
+        <svg class="w-6 h-6 text-brand-green" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+        <span class="text-brand-green font-bold text-sm tracking-wide">E-WALLET SOCIAL</span>
+      </div>
+      <!-- Title & Subtitle -->
+      <h1 class="text-2xl font-bold text-text-dark mb-2">Pendaftaran Akun</h1>
+      <p class="text-text-muted text-sm leading-relaxed">
+        Silakan lengkapi data diri Anda untuk mengakses layanan bantuan sosial dan tabungan.
+      </p>
+    </header>
+    <!-- END: HeaderSection -->
+    
+    <!-- BEGIN: FormSection -->
+    <form id="register-form" class="bg-white rounded-2xl shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] p-6 mb-6 flex-1 flex flex-col gap-5">
+      <!-- Error message container (hidden by default) -->
+      <div id="register-error-alert" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg p-3">
+        <p id="register-error-message"></p>
+      </div>
+
+      <!-- Step 1: Data Identitas Utama -->
+      <div class="border-b border-gray-100 pb-2 mb-2">
+        <h3 class="font-bold text-brand-green text-sm">Data Identitas (Sesuai KTP & KK)</h3>
+      </div>
+
+      <!-- Field: NIK -->
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-text-dark" for="nik">NIK (Nomor Induk Kependudukan)</label>
+        <div class="relative">
+          <input class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark placeholder:text-gray-400 focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm" id="nik" name="nik" placeholder="16 digit NIK" type="text" maxlength="16" required/>
+        </div>
+      </div>
+
+      <!-- Field: No KK -->
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-text-dark" for="no_kk">Nomor Kartu Keluarga (KK)</label>
+        <div class="relative">
+          <input class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark placeholder:text-gray-400 focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm" id="no_kk" name="no_kk" placeholder="16 digit No KK" type="text" maxlength="16" required/>
+        </div>
+      </div>
+
+      <!-- Field: Nama Lengkap -->
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-text-dark" for="nama_lengkap">Nama Lengkap</label>
+        <div class="relative">
+          <input class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark placeholder:text-gray-400 focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm" id="nama_lengkap" name="nama_lengkap" placeholder="Masukkan nama sesuai KTP" type="text" required/>
+        </div>
+      </div>
+
+      <!-- Field: Tanggal Lahir -->
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-text-dark" for="tanggal_lahir">Tanggal Lahir</label>
+        <div class="relative">
+          <input class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm" id="tanggal_lahir" name="tanggal_lahir" type="date" required/>
+        </div>
+      </div>
+
+      <!-- Field: Nomor Telepon -->
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-text-dark" for="nomor_telepon">Nomor Telepon</label>
+        <div class="relative">
+          <input class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark placeholder:text-gray-400 focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm" id="nomor_telepon" name="nomor_telepon" placeholder="Contoh: 08123456789" type="tel" required/>
+        </div>
+      </div>
+
+      <!-- Step 2: Data Domisili -->
+      <div class="border-b border-gray-100 pb-2 mb-2 mt-2">
+        <h3 class="font-bold text-brand-green text-sm">Data Domisili</h3>
+      </div>
+
+      <!-- Field: Alamat Lengkap -->
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-text-dark" for="alamat_lengkap">Alamat Lengkap (Jalan/Gg/No)</label>
+        <textarea class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark placeholder:text-gray-400 focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm" id="alamat_lengkap" name="alamat_lengkap" rows="2" placeholder="Contoh: Jl. Merdeka No. 10" required></textarea>
+      </div>
+
+      <!-- Field: RT/RW -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-text-dark" for="rt">RT</label>
+          <input class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark placeholder:text-gray-400 focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm" id="rt" name="rt" placeholder="001" type="text" required/>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-text-dark" for="rw">RW</label>
+          <input class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark placeholder:text-gray-400 focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm" id="rw" name="rw" placeholder="002" type="text" required/>
+        </div>
+      </div>
+
+      <!-- Field: Kec/Kota -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-text-dark" for="kecamatan">Kecamatan</label>
+          <input class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark placeholder:text-gray-400 focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm" id="kecamatan" name="kecamatan" type="text" required/>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-text-dark" for="kota">Kabupaten/Kota</label>
+          <input class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark placeholder:text-gray-400 focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm" id="kota" name="kota" type="text" required/>
+        </div>
+      </div>
+
+      <!-- Step 3: Data Ekonomi (Untuk Bansos) -->
+      <div class="border-b border-gray-100 pb-2 mb-2 mt-2">
+        <h3 class="font-bold text-brand-green text-sm">Kondisi Ekonomi (Syarat Bansos)</h3>
+      </div>
+
+      <!-- Field: Status Rumah -->
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-text-dark" for="status_rumah">Status Kepemilikan Rumah</label>
+        <select class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm" id="status_rumah" name="status_rumah" required>
+          <option value="" disabled selected>Pilih Status Rumah</option>
+          <option value="Milik Sendiri">Milik Sendiri</option>
+          <option value="Kontrak/Sewa">Kontrak / Sewa</option>
+          <option value="Menumpang">Menumpang / Bebas Sewa</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+
+      <!-- Field: Pekerjaan -->
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-text-dark" for="pekerjaan">Pekerjaan Utama</label>
+        <input class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark placeholder:text-gray-400 focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm" id="pekerjaan" name="pekerjaan" placeholder="Contoh: Buruh Harian, IRT, dll" type="text" required/>
+      </div>
+
+      <!-- Field: Pendapatan & Pengeluaran -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-text-dark" for="pendapatan_bulanan">Estimasi Pendapatan (Rp)</label>
+          <input class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark placeholder:text-gray-400 focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm" id="pendapatan_bulanan" name="pendapatan_bulanan" placeholder="Misal: 1000000" type="number" required/>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-semibold text-text-dark" for="pengeluaran_bulanan">Estimasi Pengeluaran (Rp)</label>
+          <input class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark placeholder:text-gray-400 focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm" id="pengeluaran_bulanan" name="pengeluaran_bulanan" placeholder="Misal: 1200000" type="number" required/>
+        </div>
+      </div>
+
+      <!-- Step 4: Keamanan & Dokumen -->
+      <div class="border-b border-gray-100 pb-2 mb-2 mt-2">
+        <h3 class="font-bold text-brand-green text-sm">Keamanan & Dokumen</h3>
+      </div>
+
+      <!-- Field: PIN Transaksi -->
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-text-dark" for="pin">PIN Transaksi (6 Digit)</label>
+        <input class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark placeholder:text-gray-400 focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm tracking-widest text-center font-bold" id="pin" name="pin" placeholder="••••••" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" required/>
+      </div>
+      
+      <!-- Field: Konfirmasi PIN -->
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-text-dark" for="konfirmasi_pin">Konfirmasi PIN</label>
+        <input class="block w-full px-3 py-3 rounded-lg border border-gray-200 bg-input-bg text-text-dark placeholder:text-gray-400 focus:ring-2 focus:ring-brand-green focus:bg-white transition-colors sm:text-sm tracking-widest text-center font-bold" id="konfirmasi_pin" name="konfirmasi_pin" placeholder="••••••" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" required/>
+      </div>
+      
+      <!-- Field: Upload KTP -->
+      <div class="flex flex-col gap-1.5">
+        <label class="text-sm font-semibold text-text-dark" for="foto_ktp">Foto KTP Resmi</label>
+        <input id="foto_ktp" name="foto_ktp" type="file" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-green file:text-white hover:file:bg-brand-green-dark" accept="image/*" required>
+      </div>
+
+      <!-- Field: Upload Foto Profil -->
+      <div class="flex flex-col gap-1.5 mt-2">
+        <label class="text-sm font-semibold text-text-dark" for="foto_profil">Foto Profil (Opsional)</label>
+        <p class="text-[10px] text-red-500 font-medium mb-1">*Wajah harus terlihat jelas untuk validasi sistem.</p>
+        <input id="foto_profil" name="foto_profil" type="file" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700" accept="image/*">
+      </div>
+      
+      <!-- Security Notice -->
+      <p class="text-[10px] italic text-text-muted mt-2 text-center">Data Anda dilindungi oleh sistem keamanan enkripsi dan hanya digunakan untuk verifikasi kualifikasi Bantuan Sosial.</p>
+      
+      <!-- Submit Button -->
+      <button id="register-submit-btn" class="w-full bg-brand-green hover:bg-brand-green-dark text-white font-bold py-4 rounded-xl mt-2 flex items-center justify-center gap-2 transition-colors disabled:opacity-70 disabled:cursor-not-allowed shadow-lg" type="submit">
+        <span id="btn-text">Daftar Akun Sekarang</span>
+        <svg id="btn-spinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </button>
+      
+      <!-- Login Link -->
+      <div class="mt-2 text-center">
+        <span class="text-xs text-text-muted">Sudah memiliki akun?</span>
+        <a class="text-sm font-bold text-brand-blue hover:underline ml-1" href="login.html">Masuk Sekarang</a>
+      </div>
+    </form>
+    <!-- END: FormSection -->
+    
+    <!-- BEGIN: TrustBadges -->
+    <div class="flex gap-4 mt-auto">
+      <!-- Verified Badge -->
+      <div class="flex-1 bg-badge-bg rounded-xl py-3 flex flex-col items-center justify-center gap-1">
+        <svg class="w-5 h-5 text-brand-blue" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+        <span class="text-xs font-semibold text-brand-blue">Terverifikasi</span>
+      </div>
+      <!-- Secure Badge -->
+      <div class="flex-1 bg-badge-bg rounded-xl py-3 flex flex-col items-center justify-center gap-1">
+        <svg class="w-5 h-5 text-brand-blue" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+        <span class="text-xs font-semibold text-brand-blue">Aman &amp; Privat</span>
+      </div>
+    </div>
+    <!-- END: TrustBadges -->
+  </main>
+</div>
+<!-- END: Mobile Container -->
+<script src="js/auth.js"></script>
+</body>
+</html>

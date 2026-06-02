@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>E-Wallet Social - Tabungan Receh</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style data-purpose="custom-fonts">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      margin: 0;
+      padding: 0;
+    }
+    .mobile-container {
+      width: 414px;
+      height: 844px;
+      margin: 0 auto;
+      background-color: #f8fafc;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      overflow: hidden;
+      border: 8px solid #1e293b;
+      border-radius: 40px;
+    }
+    /* Hide scrollbar for clean app-like feel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+  <script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-green': '#115e41',
+            'brand-green-light': '#1b7b58',
+            'brand-green-pale': '#d1fae5',
+            'brand-blue': '#006699',
+            'primary': '#0B4A34',
+            'secondary': '#1A6348',
+            'navInactive': '#718096',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+<!-- BEGIN: Mobile Container -->
+<div class="mobile-container flex flex-col no-scrollbar">
+  
+  <!-- BEGIN: Main Content Area -->
+  <main class="flex-1 overflow-y-auto no-scrollbar p-4 pb-28">
+    <!-- Header -->
+    <header class="flex items-center gap-2 mb-6 pt-4">
+      <a href="dashboard.html" class="text-[#064E3B] hover:opacity-80">
+        <i class="fa-solid fa-arrow-left text-xl"></i>
+      </a>
+      <h1 class="text-[#064E3B] font-bold text-lg tracking-wide uppercase">TABUNGAN RECEH</h1>
+    </header>
+    
+    <!-- BEGIN: Balance Card -->
+    <section class="rounded-2xl p-5 mb-5 text-white relative overflow-hidden shadow-md" data-purpose="balance-card" style="background-color: #064E3B;">
+      <div class="relative z-10">
+        <p class="text-sm font-medium mb-1 opacity-90">Total Tabungan Receh</p>
+        <h2 id="savings-balance" class="text-3xl font-bold mb-3 tracking-tight">Rp 0</h2>
+        <div class="inline-flex items-center gap-1.5 bg-brand-green-light rounded-full px-3 py-1 text-xs font-medium">
+          <i class="fa-solid fa-arrow-trend-up"></i>
+          <span id="savings-weekly-gain">+Rp 0 minggu ini</span>
+        </div>
+      </div>
+      <!-- Background icon -->
+      <i class="fa-solid fa-piggy-bank absolute -right-4 -bottom-4 text-white opacity-10 text-8xl"></i>
+    </section>
+    <!-- END: Balance Card -->
+    
+    <!-- BEGIN: Manual Deposit Form -->
+    <section class="bg-white rounded-2xl p-4 mb-5 shadow-sm border border-gray-100" data-purpose="manual-deposit">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-full bg-brand-green-pale text-brand-green flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-hand-holding-dollar"></i>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-800 text-sm">Nabung Manual</h3>
+          <p class="text-xs text-gray-500">Capai target harianmu hari ini!</p>
+        </div>
+      </div>
+      
+      <!-- Metode Top Up for Tabungan -->
+      <h3 class="text-xs font-bold text-gray-800 mb-2">Metode Setoran</h3>
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <button class="manual-method-btn border-2 border-primary bg-primary/5 rounded-xl py-3 text-xs font-bold text-primary flex flex-col items-center gap-1 transition-all" data-method="saldo">
+          <i class="fa-solid fa-wallet text-lg"></i> Saldo Utama
+        </button>
+        <button class="manual-method-btn border border-gray-200 bg-white rounded-xl py-3 text-xs font-bold text-gray-600 flex flex-col items-center gap-1 hover:bg-gray-50 transition-all" data-method="va">
+          <i class="fa-solid fa-building-columns text-lg"></i> Bank VA
+        </button>
+        <button class="manual-method-btn border border-gray-200 bg-white rounded-xl py-3 text-xs font-bold text-gray-600 flex flex-col items-center gap-1 hover:bg-gray-50 transition-all" data-method="ewallet">
+          <i class="fa-solid fa-mobile-screen-button text-lg"></i> E-Wallet
+        </button>
+        <button class="manual-method-btn border border-gray-200 bg-white rounded-xl py-3 text-xs font-bold text-gray-600 flex flex-col items-center gap-1 hover:bg-gray-50 transition-all" data-method="minimarket">
+          <i class="fa-solid fa-store text-lg"></i> Minimarket
+        </button>
+      </div>
+      <input type="hidden" id="manual-method-input" value="saldo">
+      
+      <div class="relative mb-3">
+        <span class="absolute left-4 top-3 text-gray-500 font-bold text-sm">Rp</span>
+        <input id="manual-save-amount" type="number" class="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 pl-10 pr-4 text-sm font-bold text-gray-800 focus:ring-primary focus:border-primary focus:bg-white transition-colors" placeholder="Nominal yang ditabung" min="1000">
+      </div>
+      
+      <div class="grid grid-cols-3 gap-2 mb-4">
+        <button class="manual-preset-btn bg-gray-50 border border-gray-200 rounded-lg py-2 text-xs font-semibold text-gray-600 hover:bg-brand-green-pale hover:text-brand-green hover:border-brand-green-pale transition-colors" data-amount="5000">Rp 5.000</button>
+        <button class="manual-preset-btn bg-gray-50 border border-gray-200 rounded-lg py-2 text-xs font-semibold text-gray-600 hover:bg-brand-green-pale hover:text-brand-green hover:border-brand-green-pale transition-colors" data-amount="10000">Rp 10.000</button>
+        <button class="manual-preset-btn bg-gray-50 border border-gray-200 rounded-lg py-2 text-xs font-semibold text-gray-600 hover:bg-brand-green-pale hover:text-brand-green hover:border-brand-green-pale transition-colors" data-amount="20000">Rp 20.000</button>
+      </div>
+
+      <button id="submit-manual-save-btn" class="w-full bg-primary text-white font-bold py-3 rounded-xl shadow-sm hover:bg-secondary transition-colors text-sm">
+        Simpan ke Tabungan
+      </button>
+    </section>
+    <!-- END: Manual Deposit Form -->
+    
+    <!-- BEGIN: Savings Target -->
+    <section class="bg-white rounded-2xl p-4 mb-5 shadow-sm border border-gray-100" data-purpose="savings-target">
+      <div class="flex justify-between items-center mb-1">
+        <h3 class="font-semibold text-[#064E3B] text-sm">Target Tabungan</h3>
+        <button id="edit-target-btn" class="text-brand-blue text-xs font-semibold hover:underline">Ubah</button>
+      </div>
+      <p id="target-name" class="text-sm font-medium text-gray-800 mb-3">Beli Sepeda Baru</p>
+      
+      <div class="flex justify-between text-xs font-bold text-gray-700 mb-2">
+        <span id="target-progress-text">Progress (0%)</span>
+        <span id="target-amounts-text">Rp 0 / Rp 0</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-2.5">
+        <div id="target-progress-bar" class="bg-brand-green h-2.5 rounded-full" style="width: 0%"></div>
+      </div>
+    </section>
+    <!-- END: Savings Target -->
+
+    <!-- BEGIN: Action Button - Withdraw Savings (Tarik Saldo Tabungan) -->
+    <section class="mb-5">
+      <button id="withdraw-savings-btn" class="w-full bg-primary hover:bg-[#073625] transition-colors text-white py-3.5 rounded-2xl flex justify-center items-center gap-2 font-medium text-sm shadow-sm">
+        <i class="fa-solid fa-money-bill-transfer"></i>
+        Tarik Saldo ke Saldo Utama
+      </button>
+    </section>
+    <!-- END: Action Button -->
+
+    <!-- BEGIN: Auto Roundup Settings -->
+    <section class="bg-white rounded-2xl p-4 mb-5 shadow-sm border border-gray-100" data-purpose="auto-roundup-settings">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-[#0B4A34]/10 text-[#0B4A34] flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-rotate text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-gray-800 text-sm">Pembulatan Otomatis</h3>
+            <p class="text-[11px] text-gray-500 font-medium">Nabung otomatis dari kembalian transaksi</p>
+          </div>
+        </div>
+        <!-- Toggle switch -->
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input id="auto-savings-toggle" type="checkbox" class="sr-only peer">
+          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0B4A34]"></div>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mt-3">
+        <div>
+          <label class="block text-[9px] font-bold text-gray-500 uppercase mb-1">Nominal Pembulatan</label>
+          <select id="roundup-amount" class="w-full text-xs bg-gray-50 border border-gray-200 rounded-xl py-2 px-3 font-semibold text-gray-700 focus:ring-[#0B4A34] focus:border-[#0B4A34]">
+            <option value="1000">Rp 1.000</option>
+            <option value="5000">Rp 5.000</option>
+            <option value="10000">Rp 10.000</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[9px] font-bold text-gray-500 uppercase mb-1">Frekuensi Transaksi</label>
+          <select id="roundup-frequency" class="w-full text-xs bg-gray-50 border border-gray-200 rounded-xl py-2 px-3 font-semibold text-gray-700 focus:ring-[#0B4A34] focus:border-[#0B4A34]">
+            <option value="all">Setiap Transaksi</option>
+            <option value="daily">Harian</option>
+            <option value="weekly">Mingguan</option>
+          </select>
+        </div>
+      </div>
+    </section>
+    <!-- END: Auto Roundup Settings -->
+
+    <!-- BEGIN: InfoCard (Integrated from Option 1) -->
+    <section class="bg-blue-50 rounded-2xl p-4 border border-blue-100 mb-5 flex space-x-3">
+      <div class="w-14 h-14 rounded-xl bg-blue-100 flex-shrink-0 flex items-center justify-center text-blue-600">
+        <i class="fa-solid fa-circle-info text-2xl"></i>
+      </div>
+      <div>
+        <h3 class="text-sm font-bold text-[#006699] mb-1">Apa itu Tabungan Receh?</h3>
+        <p class="text-[11px] text-gray-600 leading-relaxed">
+          Setiap transaksi belanja Anda akan dibulatkan ke kelipatan Rp 1.000 atau Rp 5.000 terdekat. Selisih pembulatan tersebut akan otomatis ditabung ke sini.
+        </p>
+      </div>
+    </section>
+    <!-- END: InfoCard -->
+    
+    <!-- BEGIN: Transaction History -->
+    <section class="mb-6" data-purpose="transaction-history">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="font-semibold text-[#064E3B] text-base">Riwayat Pembulatan</h3>
+        <button class="text-brand-blue text-xs font-semibold hover:underline">Lihat Semua</button>
+      </div>
+      <div id="savings-logs-list" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden divide-y">
+        <!-- Will be populated by JS -->
+      </div>
+    </section>
+    <!-- END: Transaction History -->
+  </main>
+  <!-- END: Main Content Area -->
+  
+  <!-- BEGIN: Bottom Navigation -->
+  <nav class="absolute bottom-0 left-0 right-0 w-full bg-white border-t border-gray-100 px-6 py-2 pb-6 z-50" data-purpose="bottom-nav">
+    <div class="flex justify-between items-center h-16">
+      <!-- Inactive Tab: Beranda -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-navInactive hover:text-primary transition-colors" href="dashboard.html">
+        <i class="fa-solid fa-house text-lg mb-1"></i>
+        <span class="text-[10px] font-medium">Beranda</span>
+      </a>
+      
+      <!-- Inactive Tab: Bansos -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-navInactive hover:text-primary transition-colors" href="bansos.html">
+        <i class="fa-solid fa-hand-holding-heart text-lg mb-1"></i>
+        <span class="text-[10px] font-medium">Bansos</span>
+      </a>
+      
+      <!-- Active Tab: Receh -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-[#064E3B] relative" href="tabungan.html">
+        <div class="bg-brand-green/10 w-full h-full absolute rounded-xl scale-90 top-0 left-0 transition-transform"></div>
+        <div class="bg-[#064E3B] w-14 h-9 rounded-full flex items-center justify-center z-10 mb-1">
+          <i class="fa-solid fa-piggy-bank text-white"></i>
+        </div>
+        <span class="text-[10px] font-semibold z-10">Receh</span>
+      </a>
+      
+      <!-- Inactive Tab: Profil -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-navInactive hover:text-primary transition-colors" href="profil.html">
+        <i class="fa-regular fa-user text-lg mb-1"></i>
+        <span class="text-[10px] font-medium">Profil</span>
+      </a>
+    </div>
+  </nav>
+  <!-- END: Bottom Navigation -->
+</div>
+<!-- END: Mobile Container -->
+
+<!-- Withdrawal PIN Modal (hidden by default) -->
+<div id="pin-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-[100] px-4">
+  <div class="bg-white rounded-3xl w-full max-w-[320px] p-6 shadow-xl">
+    <h3 class="text-base font-bold text-gray-900 mb-2 text-center">Konfirmasi Penarikan</h3>
+    <p class="text-xs text-gray-500 mb-4 text-center">Masukkan 6 digit PIN transaksi Anda untuk menarik saldo tabungan.</p>
+    <input id="modal-pin-input" type="password" maxlength="6" class="w-full text-center tracking-widest text-2xl font-bold border-gray-300 rounded-xl mb-4 focus:ring-primary focus:border-primary" placeholder="••••••">
+    <div class="flex gap-2">
+      <button id="cancel-pin-btn" class="flex-1 py-2.5 border border-gray-300 rounded-xl text-xs font-semibold text-gray-700">Batal</button>
+      <button id="confirm-pin-btn" class="flex-1 py-2.5 bg-primary text-white rounded-xl text-xs font-semibold">Konfirmasi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Target Modal (hidden by default) -->
+<div id="target-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-[100] px-4">
+  <div class="bg-white rounded-3xl w-full max-w-[320px] p-6 shadow-xl">
+    <h3 class="text-base font-bold text-gray-900 mb-2 text-center">Ubah Target Tabungan</h3>
+    <p class="text-xs text-gray-500 mb-4 text-center">Masukkan nama dan nominal target baru Anda.</p>
+    
+    <div class="space-y-3 mb-4">
+      <div>
+        <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Nama Target</label>
+        <input id="modal-target-name" type="text" class="w-full text-sm border-gray-300 rounded-xl px-3 py-2 focus:ring-primary focus:border-primary" placeholder="Contoh: Beli Laptop">
+      </div>
+      <div>
+        <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Nominal Target (Rp)</label>
+        <input id="modal-target-amount" type="number" class="w-full text-sm border-gray-300 rounded-xl px-3 py-2 focus:ring-primary focus:border-primary" placeholder="Minimal Rp 10.000">
+      </div>
+    </div>
+    
+    <div class="flex gap-2">
+      <button id="cancel-target-btn" class="flex-1 py-2.5 border border-gray-300 rounded-xl text-xs font-semibold text-gray-700">Batal</button>
+      <button id="confirm-target-btn" class="flex-1 py-2.5 bg-primary text-white rounded-xl text-xs font-semibold">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Target Reached Modal -->
+<div id="target-reached-modal" class="hidden fixed inset-0 bg-black/60 z-[110] flex items-center justify-center px-4">
+  <div class="bg-white rounded-3xl p-8 flex flex-col items-center max-w-[320px] w-full shadow-2xl transform scale-95 transition-transform duration-300 text-center relative overflow-hidden">
+    <!-- Confetti / Festive Background -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+    </div>
+    <div class="w-24 h-24 bg-yellow-100 text-yellow-500 rounded-full flex items-center justify-center mb-4 z-10 relative shadow-lg">
+      <i class="fa-solid fa-trophy text-5xl animate-bounce"></i>
+      <!-- Sparkles -->
+      <i class="fa-solid fa-star absolute -top-2 -right-2 text-xl text-yellow-400 animate-ping"></i>
+      <i class="fa-solid fa-star absolute -bottom-1 -left-2 text-lg text-yellow-400 animate-pulse"></i>
+    </div>
+    <h3 class="text-xl font-black text-gray-800 mb-2 z-10 uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-red-500">Target Tercapai!</h3>
+    <p class="text-sm text-gray-600 mb-6 leading-relaxed z-10">Selamat! Tabunganmu untuk <strong id="reached-target-name"></strong> telah terpenuhi. Kamu luar biasa!</p>
+    <button id="close-target-reached-btn" class="w-full bg-gradient-to-r from-yellow-400 to-yellow-600 hover:from-yellow-500 hover:to-yellow-700 text-white font-bold py-3.5 rounded-xl transition-colors shadow-lg z-10">
+      Tutup
+    </button>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div id="modal-success-tabungan" class="hidden fixed inset-0 bg-black/60 z-[100] flex items-center justify-center px-4">
+    <div class="bg-white rounded-3xl p-8 flex flex-col items-center max-w-[300px] w-full shadow-2xl transform scale-95 transition-transform duration-300 text-center">
+        <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-4">
+            <i class="fa-solid fa-check text-4xl animate-bounce"></i>
+        </div>
+        <h3 class="text-lg font-bold text-gray-800 mb-2">Nabung Berhasil!</h3>
+        <p id="success-msg-tabungan" class="text-xs text-gray-600 mb-6 leading-relaxed">Uangmu berhasil ditambahkan ke tabungan.</p>
+        <button id="close-success-tabungan" class="w-full bg-primary hover:bg-secondary text-white font-bold py-3.5 rounded-xl transition-colors">
+            Tutup
+        </button>
+    </div>
+</div>
+
+<!-- Virtual Account / QRIS Modal (Timeout: 1 Jam) -->
+<div id="modal-va-tabungan" class="hidden fixed inset-0 bg-black/60 z-[100] flex items-center justify-center px-4">
+  <div class="bg-white w-full max-w-[340px] rounded-3xl p-6 relative">
+    <button id="close-va-tabungan" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+      <i class="fa-solid fa-xmark text-xl"></i>
+    </button>
+    <div class="text-center mb-6 pt-2">
+      <div class="w-16 h-16 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-3" id="modal-icon-tabungan">
+        <i class="fa-solid fa-building-columns text-2xl"></i>
+      </div>
+      <h3 class="font-bold text-gray-800 text-lg" id="modal-title-tabungan">Bank Transfer (VA)</h3>
+      <p class="text-xs text-gray-500 mt-1">Selesaikan pembayaran dalam <strong class="text-red-500">1 Jam</strong></p>
+    </div>
+    
+    <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 mb-6">
+      <p class="text-[10px] font-semibold text-gray-500 uppercase mb-1 text-center" id="modal-code-label-tabungan">Nomor Virtual Account</p>
+      <p class="text-xl font-bold text-gray-800 font-mono text-center tracking-wider" id="modal-code-tabungan">8801 2345 6789 000</p>
+    </div>
+
+    <button id="done-va-tabungan" class="w-full bg-primary hover:bg-secondary text-white font-bold py-3.5 rounded-xl transition-colors">
+      Selesai
+    </button>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

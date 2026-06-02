@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>E-Wallet Social - Lupa PIN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style data-purpose="custom-fonts">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+    }
+    .mobile-container {
+      width: 414px;
+      height: 844px;
+      margin: 0 auto;
+      background-color: #F8FAFC;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      overflow: hidden;
+      border: 8px solid #1e293b;
+      border-radius: 40px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+<!-- BEGIN: Mobile Container -->
+<div class="mobile-container flex flex-col no-scrollbar">
+  
+  <header class="p-6 shrink-0">
+    <a href="login.html" class="text-gray-500 hover:text-gray-800 transition-colors">
+      <i class="fa-solid fa-arrow-left text-xl"></i>
+    </a>
+  </header>
+
+  <main class="flex-1 overflow-y-auto no-scrollbar px-8 pb-12 flex flex-col">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-[#064E3B] mb-2">Lupa PIN?</h1>
+      <p class="text-sm text-gray-500 leading-relaxed">
+        Masukkan NIK dan Nomor HP Anda yang terdaftar untuk mengatur ulang PIN Anda.
+      </p>
+    </div>
+
+    <form id="lupa-pin-form" class="space-y-5 flex-1">
+      <!-- Error message container (hidden by default) -->
+      <div id="lupa-error-alert" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg p-3">
+        <p id="lupa-error-message"></p>
+      </div>
+
+      <!-- Input NIK -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor Induk Kependudukan (NIK)</label>
+        <div class="relative">
+          <span class="absolute left-4 top-3.5 text-gray-400"><i class="fa-regular fa-id-card"></i></span>
+          <input type="number" id="nik" required class="w-full pl-11 pr-4 py-3.5 bg-white border border-gray-200 rounded-xl text-sm focus:ring-[#064E3B] focus:border-[#064E3B] transition-colors" placeholder="Masukkan 16 digit NIK">
+        </div>
+      </div>
+
+      <!-- Input No HP -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-2">Nomor Handphone</label>
+        <div class="relative">
+          <span class="absolute left-4 top-3.5 text-gray-400"><i class="fa-solid fa-phone"></i></span>
+          <input type="tel" id="phone" required class="w-full pl-11 pr-4 py-3.5 bg-white border border-gray-200 rounded-xl text-sm focus:ring-[#064E3B] focus:border-[#064E3B] transition-colors" placeholder="08xxxxxxxxxx">
+        </div>
+      </div>
+
+      <div class="pt-6 mt-auto">
+        <button id="lupa-submit-btn" type="submit" class="w-full bg-[#064E3B] hover:bg-[#043327] text-white font-bold py-4 rounded-2xl transition-colors shadow-lg flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed">
+          <span id="btn-text">Kirim Kode OTP</span>
+          <svg id="btn-spinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+        </button>
+      </div>
+    </form>
+  </main>
+  
+</div>
+<script src="js/auth.js"></script>
+</body>
+</html>

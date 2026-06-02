@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>E-Wallet Social - Profil</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style data-purpose="custom-fonts">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+    }
+    .mobile-container {
+      width: 414px;
+      height: 844px;
+      margin: 0 auto;
+      background-color: #F8FAFC;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      overflow: hidden;
+      border: 8px solid #1e293b;
+      border-radius: 40px;
+    }
+    /* Hide scrollbar for clean app-like feel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+  <script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#064E3B', // Dark green matching brand
+              light: '#f1f5f9', // Background color
+            },
+            status: {
+              green: '#22c55e',
+              blue: '#3b82f6',
+            },
+            primary: '#0B4A34',
+            navInactive: '#718096',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+<!-- BEGIN: Mobile Container -->
+<div class="mobile-container flex flex-col no-scrollbar">
+  
+  <!-- Scrollable Content Area -->
+  <main class="flex-1 overflow-y-auto no-scrollbar px-5 pb-28 pt-4">
+    <!-- BEGIN: HeaderSection -->
+    <header class="py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <a href="dashboard.html" class="text-brand hover:opacity-80">
+          <i class="fa-solid fa-arrow-left text-xl"></i>
+        </a>
+        <h1 class="text-brand font-bold tracking-wide text-lg">PROFIL SAYA</h1>
+      </div>
+      <button id="btn-edit-profil" class="text-brand font-semibold text-sm bg-brand-light px-3 py-1.5 rounded-lg border border-brand/20 hover:bg-brand/10 transition-colors">
+        Edit
+      </button>
+    </header>
+    <!-- END: HeaderSection -->
+    
+    <!-- BEGIN: UserProfileSection -->
+    <section class="flex flex-col items-center mt-4 mb-6" data-purpose="user-profile">
+      <div class="relative">
+        <!-- Profile Image -->
+        <div class="w-[84px] h-[84px] rounded-full border-4 border-white shadow-sm overflow-hidden bg-gray-200" style="border-color: rgb(6, 78, 59);">
+          <img alt="Profile Photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWaN4HRdhtWkIeOsoreBfYoFSF4JddfQP4T0aMtO0uM3xiOeI_cg6958-DoG_4n4g9ZEvTdX2cAsBYq6aBDEcxnTVhDLKvC8LeeLcXyNj0bp2I6frtTd7U8jA9Y-_kFVS_bGhue5mDdXcXflvdheeE7mJ61T3rljB3hjByuaxjFvHmkuFtay05MZl2jtlMweltzPKuM8Lzrzl7VWmpQ-pEhN2RIjGYj6nxFaThYpCNQhGaasNNi1GgVNQzeGwXFYyu_x7si16fdQYJ">
+        </div>
+        <!-- Verification Badge -->
+        <div class="absolute bottom-0 right-0 w-6 h-6 bg-brand rounded-full border-2 border-white flex items-center justify-center" style="background-color: rgb(6, 78, 59);">
+          <i class="fa-solid fa-check text-white text-xs"></i>
+        </div>
+      </div>
+      <h2 id="profile-name" class="mt-3 text-xl font-bold text-gray-800 uppercase tracking-wide">Penerima Manfaat</h2>
+      <div class="mt-1.5 flex items-center justify-center gap-2">
+        <p class="text-xs text-gray-500 font-medium">Status Akun:</p>
+        <span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Terverifikasi</span>
+      </div>
+    </section>
+    <!-- END: UserProfileSection -->
+    
+    <!-- BEGIN: PersonalDataSection -->
+    <section class="bg-white p-5 shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] mb-5 rounded-2xl" data-purpose="personal-data">
+      <div class="flex items-center gap-2 mb-4">
+        <i class="fa-regular fa-id-card text-brand text-lg"></i>
+        <h3 class="font-bold text-brand text-sm tracking-wide">DATA PRIBADI</h3>
+      </div>
+      <div class="space-y-4">
+        <!-- NIK Field -->
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1.5">Nomor Induk Kependudukan (NIK)</label>
+          <div class="flex items-center justify-between border border-gray-200 rounded-xl px-3 py-2.5 bg-gray-50/50">
+            <span id="profile-nik" class="text-gray-800 font-mono font-medium tracking-widest text-sm" data-full-nik="" data-masked-nik="">-</span>
+            <button id="toggle-nik-btn" aria-label="Toggle NIK visibility" class="text-gray-400 hover:text-gray-600 focus:outline-none">
+              <i id="toggle-nik-icon" class="fa-regular fa-eye-slash text-lg"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-500 mb-1">No KK</label>
+            <p id="profile-no-kk" class="text-xs font-semibold text-gray-800">-</p>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-500 mb-1">Tanggal Lahir</label>
+            <p id="profile-tgl-lahir" class="text-xs font-semibold text-gray-800">-</p>
+          </div>
+        </div>
+
+        <!-- Phone Number Field -->
+        <div>
+          <label class="block text-[10px] font-semibold text-gray-500 mb-1">Nomor Telepon</label>
+          <p id="profile-phone" class="text-sm font-semibold text-gray-800">-</p>
+        </div>
+        
+        <!-- Address and Location -->
+        <div class="pt-2 border-t border-gray-100">
+          <label class="block text-[10px] font-semibold text-gray-500 mb-1">Alamat Lengkap</label>
+          <p id="profile-address" class="text-xs text-gray-800 leading-snug">-</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-500 mb-1">RT/RW</label>
+            <p id="profile-rtrw" class="text-xs text-gray-800">-</p>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-500 mb-1">Kecamatan</label>
+            <p id="profile-kecamatan" class="text-xs text-gray-800">-</p>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-500 mb-1">Kota</label>
+            <p id="profile-kota" class="text-xs text-gray-800">-</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 pt-2 border-t border-gray-100">
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-500 mb-1">Pekerjaan</label>
+            <p id="profile-job" class="text-xs text-gray-800">-</p>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-500 mb-1">Status Rumah</label>
+            <p id="profile-rumah" class="text-xs text-gray-800">-</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-500 mb-1">Pendapatan/Bulan</label>
+            <p id="profile-pendapatan" class="text-xs text-gray-800 font-bold text-emerald-600">-</p>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-500 mb-1">Pengeluaran/Bulan</label>
+            <p id="profile-pengeluaran" class="text-xs text-gray-800 font-bold text-red-600">-</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- END: PersonalDataSection -->
+    
+    <!-- BEGIN: AssistanceProgramsSection -->
+    <section data-purpose="assistance-programs">
+      <div class="flex items-center gap-2 mb-4 px-1">
+        <i class="fa-solid fa-hand-holding-heart text-brand text-lg"></i>
+        <h3 class="font-bold text-brand text-sm tracking-wide uppercase">Program Bantuan Diikuti</h3>
+      </div>
+      <div class="space-y-3">
+        <!-- PKH Card -->
+        <div class="bg-white p-4 shadow-[0_2px_10px_-3px_rgba(6,81,237,0.08)] flex items-center gap-4 rounded-2xl">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-users text-emerald-600 text-lg"></i>
+          </div>
+          <div class="flex-1">
+            <h4 class="font-bold text-brand text-base">PKH</h4>
+            <p class="text-[11px] text-gray-500 font-medium">Program Keluarga Harapan</p>
+          </div>
+          <span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">
+            Terdaftar
+          </span>
+        </div>
+        <!-- BPNT Card -->
+        <div class="bg-white p-4 shadow-[0_2px_10px_-3px_rgba(6,81,237,0.08)] flex items-center gap-4 rounded-2xl">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-basket-shopping text-blue-500 text-lg"></i>
+          </div>
+          <div class="flex-1">
+            <h4 class="font-bold text-brand text-base">BPNT</h4>
+            <p class="text-[11px] text-gray-500 font-medium">Bantuan Pangan Non Tunai</p>
+          </div>
+          <span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">
+            Aktif
+          </span>
+        </div>
+      </div>
+    </section>
+    <!-- END: AssistanceProgramsSection -->
+    
+    <!-- BEGIN: LogoutSection -->
+    <section class="mt-8 mb-6" data-purpose="logout-action">
+      <button id="logout-btn" class="w-full bg-[#FEE2E2] hover:bg-red-200 transition-colors duration-200 text-[#991B1B] font-bold py-3.5 rounded-2xl flex items-center justify-center gap-2">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        Keluar Akun
+      </button>
+    </section>
+    <!-- END: LogoutSection -->
+  </main>
+  
+  <!-- BEGIN: BottomNavigation -->
+  <nav class="absolute bottom-0 left-0 right-0 w-full bg-white border-t border-gray-100 px-6 py-2 pb-6 z-50" data-purpose="bottom-nav">
+    <div class="flex justify-between items-center h-16">
+      <!-- Inactive Tab: Beranda -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-navInactive hover:text-primary transition-colors" href="dashboard.html">
+        <i class="fa-solid fa-house text-lg mb-1"></i>
+        <span class="text-[10px] font-medium">Beranda</span>
+      </a>
+      
+      <!-- Inactive Tab: Bansos -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-navInactive hover:text-primary transition-colors" href="bansos.html">
+        <i class="fa-solid fa-hand-holding-heart text-lg mb-1"></i>
+        <span class="text-[10px] font-medium">Bansos</span>
+      </a>
+      
+      <!-- Inactive Tab: Receh -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-navInactive hover:text-primary transition-colors" href="tabungan.html">
+        <i class="fa-solid fa-piggy-bank text-lg mb-1"></i>
+        <span class="text-[10px] font-medium">Receh</span>
+      </a>
+      
+      <!-- Active Tab: Profil -->
+      <a class="flex flex-col items-center justify-center w-16 h-full text-[#064E3B] relative" href="profil.html">
+        <div class="bg-brand-green/10 w-full h-full absolute rounded-xl scale-90 top-0 left-0 transition-transform"></div>
+        <div class="bg-[#064E3B] w-14 h-9 rounded-full flex items-center justify-center z-10 mb-1">
+          <i class="fa-regular fa-user text-white"></i>
+        </div>
+        <span class="text-[10px] font-semibold z-10">Profil</span>
+      </a>
+    </div>
+  </nav>
+  <!-- END: BottomNavigation -->
+</div>
+<!-- END: Mobile Container -->
+
+<!-- Edit Profil Modal -->
+<div id="modal-edit-profil" class="hidden fixed inset-0 bg-black/60 z-[100] flex justify-center items-end sm:items-center p-4">
+  <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[85vh] flex flex-col shadow-2xl relative">
+    <div class="p-4 border-b border-gray-100 flex justify-between items-center bg-white rounded-t-3xl sm:rounded-t-3xl sticky top-0 z-10">
+      <h3 class="font-bold text-gray-800">Edit Profil</h3>
+      <button id="close-edit-profil" class="text-gray-400 hover:text-gray-600">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+    
+    <div class="p-5 overflow-y-auto no-scrollbar pb-6 flex-1">
+      <form id="form-edit-profil" class="space-y-4">
+        <!-- Photo Upload -->
+        <div class="flex flex-col items-center mb-6">
+          <div class="relative w-24 h-24 rounded-full border-4 border-gray-100 overflow-hidden mb-2">
+            <img id="edit-photo-preview" src="" class="w-full h-full object-cover bg-gray-200">
+            <label for="edit-photo-input" class="absolute inset-0 bg-black/40 flex items-center justify-center cursor-pointer opacity-0 hover:opacity-100 transition-opacity">
+              <i class="fa-solid fa-camera text-white text-xl"></i>
+            </label>
+            <input type="file" id="edit-photo-input" accept="image/*" class="hidden">
+          </div>
+          <p class="text-[10px] text-gray-500">Ketuk gambar untuk mengganti foto (Opsional)</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">Nama Lengkap</label>
+          <input type="text" id="edit-name" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-primary focus:border-primary">
+        </div>
+        
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">No KK</label>
+            <input type="number" id="edit-no-kk" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-primary focus:border-primary">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Tanggal Lahir</label>
+            <input type="date" id="edit-tgl-lahir" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-primary focus:border-primary">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">Nomor Telepon</label>
+          <input type="tel" id="edit-phone" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-primary focus:border-primary">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">Alamat Lengkap</label>
+          <textarea id="edit-alamat" rows="2" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-primary focus:border-primary"></textarea>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-600 mb-1">RT/RW</label>
+            <input type="text" id="edit-rtrw" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-2 py-2 text-sm focus:ring-primary focus:border-primary" placeholder="001/002">
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-600 mb-1">Kecamatan</label>
+            <input type="text" id="edit-kecamatan" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-2 py-2 text-sm focus:ring-primary focus:border-primary">
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-600 mb-1">Kota</label>
+            <input type="text" id="edit-kota" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-2 py-2 text-sm focus:ring-primary focus:border-primary">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Pekerjaan</label>
+            <input type="text" id="edit-pekerjaan" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-primary focus:border-primary">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Status Rumah</label>
+            <select id="edit-rumah" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-primary focus:border-primary">
+              <option value="Milik Sendiri">Milik Sendiri</option>
+              <option value="Kontrak/Sewa">Kontrak/Sewa</option>
+              <option value="Numpang">Numpang</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-600 mb-1">Pendapatan / Bln</label>
+            <input type="number" id="edit-pendapatan" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-primary focus:border-primary">
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-gray-600 mb-1">Pengeluaran / Bln</label>
+            <input type="number" id="edit-pengeluaran" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-primary focus:border-primary">
+          </div>
+        </div>
+      </form>
+    </div>
+    
+    <div class="p-4 border-t border-gray-100 bg-white rounded-b-3xl sm:rounded-b-3xl">
+      <button id="save-edit-profil-btn" class="w-full bg-primary hover:bg-secondary text-white font-bold py-3.5 rounded-xl transition-colors">
+        Simpan Perubahan
+      </button>
+    </div>
+  </div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

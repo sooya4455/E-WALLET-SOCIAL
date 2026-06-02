@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>E-Wallet Social - Transaksi Dana</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style data-purpose="custom-fonts">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+    }
+    .mobile-container {
+      width: 414px;
+      height: 844px;
+      margin: 0 auto;
+      background-color: #F8FAFC;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      overflow: hidden;
+      border: 8px solid #1e293b;
+      border-radius: 40px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+<!-- BEGIN: Mobile Container -->
+<div class="mobile-container flex flex-col no-scrollbar">
+  
+  <!-- BEGIN: Header -->
+  <header class="flex justify-between items-center px-6 py-5 bg-[#F8FAFC] shrink-0 border-b border-gray-50 z-10" data-purpose="top-navigation">
+    <div class="flex items-center gap-4">
+      <a href="dashboard.html" class="text-slate-700 hover:text-slate-900 transition-colors">
+        <i class="fa-solid fa-arrow-left text-xl"></i>
+      </a>
+      <div>
+        <h1 class="text-lg font-bold text-slate-800 leading-tight">Transaksi Dana</h1>
+      </div>
+    </div>
+  </header>
+  <!-- END: Header -->
+
+  <!-- BEGIN: Tabs -->
+  <div class="px-6 mb-6">
+    <div class="bg-gray-200 p-1 rounded-xl flex gap-1">
+      <button id="tab-topup" class="flex-1 bg-white shadow-sm text-gray-800 font-bold text-sm py-2 rounded-lg transition-colors" onclick="switchTab('topup')">
+        Top Up
+      </button>
+      <button id="tab-tarik" class="flex-1 text-gray-500 hover:text-gray-700 font-semibold text-sm py-2 rounded-lg transition-colors" onclick="switchTab('tarik')">
+        Tarik Saldo
+      </button>
+    </div>
+  </div>
+  <!-- END: Tabs -->
+
+  <!-- BEGIN: Main Content Area -->
+  <main class="flex-1 overflow-y-auto no-scrollbar px-6 pb-8" data-purpose="main-content">
+    
+    <!-- BEGIN: Top Up View -->
+    <div id="view-topup" class="block">
+      <!-- Balance Info -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 mb-6 flex justify-between items-center">
+        <div>
+          <p class="text-[10px] text-gray-500 uppercase font-semibold">Saldo Saat Ini</p>
+          <p id="topup-current-balance" class="text-lg font-bold text-gray-800">Rp 0</p>
+        </div>
+        <div class="w-10 h-10 bg-[#E1EFFF] text-[#2563EB] rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-wallet"></i>
+        </div>
+      </div>
+
+      <!-- Metode Top Up -->
+      <h3 class="text-sm font-bold text-gray-800 mb-3">Metode Pembayaran</h3>
+      <div class="grid grid-cols-2 gap-3 mb-6">
+        <button class="topup-method-btn border-2 border-[#0B4A34] bg-[#0B4A34]/5 rounded-xl py-3 text-xs font-bold text-[#0B4A34] flex flex-col items-center gap-1" data-method="va">
+          <i class="fa-solid fa-building-columns text-lg"></i> Bank VA
+        </button>
+        <button class="topup-method-btn border border-gray-200 bg-white rounded-xl py-3 text-xs font-bold text-gray-600 flex flex-col items-center gap-1 hover:bg-gray-50" data-method="qris">
+          <i class="fa-solid fa-qrcode text-lg"></i> QRIS
+        </button>
+        <button class="topup-method-btn border border-gray-200 bg-white rounded-xl py-3 text-xs font-bold text-gray-600 flex flex-col items-center gap-1 hover:bg-gray-50" data-method="ewallet">
+          <i class="fa-solid fa-mobile-screen-button text-lg"></i> E-Wallet
+        </button>
+        <button class="topup-method-btn border border-gray-200 bg-white rounded-xl py-3 text-xs font-bold text-gray-600 flex flex-col items-center gap-1 hover:bg-gray-50" data-method="minimarket">
+          <i class="fa-solid fa-store text-lg"></i> Minimarket
+        </button>
+      </div>
+      <input type="hidden" id="topup-method-input" value="va">
+
+      <!-- Nominal Input -->
+      <h3 class="text-sm font-bold text-gray-800 mb-3">Pilih Nominal Top Up</h3>
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <button class="topup-preset-btn bg-white border border-gray-200 rounded-xl py-3 text-sm font-semibold text-gray-700 hover:border-[#0B4A34] hover:bg-[#0B4A34]/5 transition-colors" data-amount="50000">Rp 50.000</button>
+        <button class="topup-preset-btn bg-white border border-gray-200 rounded-xl py-3 text-sm font-semibold text-gray-700 hover:border-[#0B4A34] hover:bg-[#0B4A34]/5 transition-colors" data-amount="100000">Rp 100.000</button>
+        <button class="topup-preset-btn bg-white border border-gray-200 rounded-xl py-3 text-sm font-semibold text-gray-700 hover:border-[#0B4A34] hover:bg-[#0B4A34]/5 transition-colors" data-amount="150000">Rp 150.000</button>
+        <button class="topup-preset-btn bg-white border border-gray-200 rounded-xl py-3 text-sm font-semibold text-gray-700 hover:border-[#0B4A34] hover:bg-[#0B4A34]/5 transition-colors" data-amount="200000">Rp 200.000</button>
+      </div>
+      
+      <div class="relative mb-6">
+        <span class="absolute left-4 top-3 text-gray-500 font-bold">Rp</span>
+        <input type="number" id="topup-amount-input" class="w-full bg-white border border-gray-200 rounded-xl py-3 pl-10 pr-4 text-sm font-bold text-gray-800 focus:ring-[#0B4A34] focus:border-[#0B4A34]" placeholder="Masukkan nominal lainnya">
+      </div>
+
+      <!-- Timeout Notice -->
+      <p class="text-[10px] text-gray-500 text-center mb-4"><i class="fa-solid fa-clock mr-1"></i> Batas waktu pembayaran adalah 1 Jam.</p>
+
+      <!-- Error alert -->
+      <div id="topup-error-alert" class="hidden mb-4 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl p-3">
+        <p id="topup-error-message"></p>
+      </div>
+
+      <button id="confirm-topup-btn" class="w-full bg-[#0B4A34] hover:bg-[#0D5F4D] text-white font-bold py-4 rounded-2xl transition-colors shadow-lg flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed">
+        <span id="topup-btn-text">Lanjutkan Top Up</span>
+        <svg id="topup-btn-spinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </button>
+    </div>
+    <!-- END: Top Up View -->
+
+    <!-- BEGIN: Tarik Saldo View -->
+    <div id="view-tarik" class="hidden">
+      <!-- Balance Info -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 mb-6 flex justify-between items-center">
+        <div>
+          <p class="text-[10px] text-gray-500 uppercase font-semibold">Saldo Tersedia</p>
+          <p id="withdraw-current-balance" class="text-lg font-bold text-gray-800">Rp 0</p>
+        </div>
+        <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-money-bill-transfer"></i>
+        </div>
+      </div>
+
+      <!-- Bank Select -->
+      <h3 class="text-sm font-bold text-gray-800 mb-3">Metode Penarikan</h3>
+      <select id="withdraw-method-select" class="w-full bg-white border border-gray-200 rounded-xl p-4 text-sm font-bold text-gray-800 focus:ring-[#0B4A34] focus:border-[#0B4A34] mb-4 appearance-none outline-none">
+        <option value="dana">Dana</option>
+        <option value="gopay">GoPay</option>
+        <option value="shopeepay">ShopeePay</option>
+        <option value="ovo">OVO</option>
+        <option value="bank_bca">Bank BCA</option>
+        <option value="bank_mandiri">Bank Mandiri</option>
+        <option value="bank_bri">Bank BRI</option>
+      </select>
+
+      <!-- Dynamic Form Inputs -->
+      <div id="withdraw-dynamic-form" class="mb-6 space-y-3">
+        <!-- Default E-Wallet Form -->
+        <div class="flex flex-col gap-1.5" id="form-phone">
+            <label class="text-xs font-semibold text-gray-600">Nomor HP / Akun E-Wallet</label>
+            <input type="tel" id="withdraw-phone-input" class="w-full bg-white border border-gray-200 rounded-xl py-3 px-4 text-sm font-semibold text-gray-800 focus:ring-[#0B4A34] focus:border-[#0B4A34]" placeholder="Contoh: 08123456789">
+        </div>
+        <div class="flex flex-col gap-1.5 hidden" id="form-bank">
+            <label class="text-xs font-semibold text-gray-600">Nomor Rekening</label>
+            <input type="number" id="withdraw-rek-input" class="w-full bg-white border border-gray-200 rounded-xl py-3 px-4 text-sm font-semibold text-gray-800 focus:ring-[#0B4A34] focus:border-[#0B4A34]" placeholder="Masukkan no rekening">
+            <label class="text-xs font-semibold text-gray-600 mt-2">Nama Pemilik Rekening</label>
+            <input type="text" id="withdraw-name-input" class="w-full bg-white border border-gray-200 rounded-xl py-3 px-4 text-sm font-semibold text-gray-800 focus:ring-[#0B4A34] focus:border-[#0B4A34]" placeholder="Atas nama">
+        </div>
+      </div>
+
+      <!-- Nominal Input -->
+      <h3 class="text-sm font-bold text-gray-800 mb-3">Nominal Penarikan</h3>
+      <div class="relative mb-6">
+        <span class="absolute left-4 top-3 text-gray-500 font-bold">Rp</span>
+        <input type="number" id="withdraw-amount-input" class="w-full bg-white border border-gray-200 rounded-xl py-3 pl-10 pr-4 text-sm font-bold text-gray-800 focus:ring-[#0B4A34] focus:border-[#0B4A34]" placeholder="Min. Rp 50.000">
+      </div>
+
+      <!-- Error alert -->
+      <div id="withdraw-error-alert" class="hidden mb-4 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl p-3">
+        <p id="withdraw-error-message"></p>
+      </div>
+
+      <button id="confirm-withdraw-btn" class="w-full bg-[#0B4A34] hover:bg-[#0D5F4D] text-white font-bold py-4 rounded-2xl transition-colors shadow-lg flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed">
+        <span id="withdraw-btn-text">Tarik Saldo</span>
+      </button>
+    </div>
+    <!-- END: Tarik Saldo View -->
+
+  </main>
+  <!-- END: Main Content Area -->
+  
+</div>
+
+<!-- Virtual Account / QRIS Modal (Timeout: 1 Jam) -->
+<div id="modal-va" class="hidden fixed inset-0 bg-black/60 z-[60] flex items-center justify-center px-4">
+  <div class="bg-white w-full max-w-[340px] rounded-3xl p-6 relative">
+    <button onclick="document.getElementById('modal-va').classList.add('hidden')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+      <i class="fa-solid fa-xmark text-xl"></i>
+    </button>
+    <div class="text-center mb-6 pt-2">
+      <div class="w-16 h-16 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-3" id="modal-icon">
+        <i class="fa-solid fa-building-columns text-2xl"></i>
+      </div>
+      <h3 class="font-bold text-gray-800 text-lg" id="modal-title">Bank Transfer (VA)</h3>
+      <p class="text-xs text-gray-500 mt-1">Selesaikan pembayaran dalam <strong class="text-red-500">1 Jam</strong></p>
+    </div>
+    
+    <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 mb-6">
+      <p class="text-[10px] font-semibold text-gray-500 uppercase mb-1 text-center" id="modal-code-label">Nomor Virtual Account</p>
+      <p class="text-xl font-bold text-gray-800 font-mono text-center tracking-wider" id="modal-code">8801 2345 6789 000</p>
+    </div>
+
+    <button onclick="window.location.href='dashboard.html'" class="w-full bg-[#0B4A34] hover:bg-[#0D5F4D] text-white font-bold py-3.5 rounded-xl transition-colors">
+      Selesai
+    </button>
+  </div>
+</div>
+
+<!-- Processing Modal -->
+<div id="modal-processing" class="hidden fixed inset-0 bg-black/60 z-[70] flex items-center justify-center px-4">
+    <div class="bg-white rounded-3xl p-8 flex flex-col items-center max-w-[280px] w-full shadow-2xl transform scale-95 transition-transform duration-300">
+        <div class="relative w-20 h-20 mb-4">
+            <svg class="animate-spin w-full h-full text-gray-200" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="#0B4A34" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <i class="fa-solid fa-paper-plane absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xl text-[#0B4A34]"></i>
+        </div>
+        <h3 class="text-lg font-bold text-gray-800 mb-1">Sedang diproses</h3>
+        <p class="text-xs text-gray-500 text-center">Mohon tunggu sebentar, transaksi Anda sedang kami proses.</p>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div id="modal-success" class="hidden fixed inset-0 bg-black/60 z-[70] flex items-center justify-center px-4">
+    <div class="bg-white rounded-3xl p-8 flex flex-col items-center max-w-[300px] w-full shadow-2xl transform scale-95 transition-transform duration-300 text-center">
+        <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-4">
+            <i class="fa-solid fa-check text-4xl animate-bounce"></i>
+        </div>
+        <h3 class="text-lg font-bold text-gray-800 mb-2">Penarikan Berhasil!</h3>
+        <p id="success-msg" class="text-xs text-gray-600 mb-6 leading-relaxed">Penarikan saldo Anda berhasil terkirim ke rekening Anda.</p>
+        <button onclick="window.location.href='dashboard.html'" class="w-full bg-[#0B4A34] hover:bg-[#0D5F4D] text-white font-bold py-3.5 rounded-xl transition-colors">
+            Tutup
+        </button>
+    </div>
+</div>
+
+<script>
+  function switchTab(tab) {
+    const btnTopup = document.getElementById('tab-topup');
+    const btnTarik = document.getElementById('tab-tarik');
+    const viewTopup = document.getElementById('view-topup');
+    const viewTarik = document.getElementById('view-tarik');
+
+    if(tab === 'topup') {
+      btnTopup.className = 'flex-1 bg-white shadow-sm text-gray-800 font-bold text-sm py-2 rounded-lg transition-colors';
+      btnTarik.className = 'flex-1 text-gray-500 hover:text-gray-700 font-semibold text-sm py-2 rounded-lg transition-colors';
+      viewTopup.classList.remove('hidden');
+      viewTarik.classList.add('hidden');
+    } else {
+      btnTarik.className = 'flex-1 bg-white shadow-sm text-gray-800 font-bold text-sm py-2 rounded-lg transition-colors';
+      btnTopup.className = 'flex-1 text-gray-500 hover:text-gray-700 font-semibold text-sm py-2 rounded-lg transition-colors';
+      viewTarik.classList.remove('hidden');
+      viewTopup.classList.add('hidden');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get('tab');
+    if (tab === 'tarik') {
+      switchTab('tarik');
+    } else {
+      switchTab('topup');
+    }
+  });
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>

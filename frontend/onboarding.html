@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>E-Wallet Social - Selamat Datang</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style data-purpose="custom-fonts">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+    }
+    .mobile-container {
+      max-width: 414px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background-color: #F8FAFC;
+      box-shadow: 0 0 20px rgba(0,0,0,0.05);
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .slide {
+      min-width: 100%;
+      transition: transform 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+<!-- BEGIN: Mobile Container -->
+<div class="mobile-container w-full h-[844px] relative border-8 border-slate-800 rounded-[40px] flex flex-col">
+  
+  <!-- Skip Button -->
+  <div class="absolute top-6 right-6 z-20">
+    <a href="login.html" class="text-sm font-semibold text-gray-500 hover:text-gray-800 transition-colors">Lewati</a>
+  </div>
+
+  <!-- Carousel Container -->
+  <div id="carousel" class="flex-1 flex overflow-hidden relative">
+    
+    <!-- Slide 1 -->
+    <div class="slide flex flex-col items-center justify-center px-8 text-center h-full pt-10" id="slide-1">
+      <div class="w-64 h-64 bg-emerald-100 rounded-full flex items-center justify-center mb-10 shadow-inner">
+        <i class="fa-solid fa-hand-holding-heart text-7xl text-[#064E3B]"></i>
+      </div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">Bansos Lebih Transparan</h2>
+      <p class="text-sm text-gray-500 leading-relaxed">
+        Pantau status pencairan bantuan sosial Anda secara real-time langsung dari genggaman.
+      </p>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide flex flex-col items-center justify-center px-8 text-center h-full pt-10" id="slide-2">
+      <div class="w-64 h-64 bg-blue-100 rounded-full flex items-center justify-center mb-10 shadow-inner">
+        <i class="fa-solid fa-piggy-bank text-7xl text-[#006699]"></i>
+      </div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">Tabungan Receh Otomatis</h2>
+      <p class="text-sm text-gray-500 leading-relaxed">
+        Sisa uang belanja otomatis masuk tabungan. Sedikit demi sedikit lama-lama menjadi bukit!
+      </p>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide flex flex-col items-center justify-center px-8 text-center h-full pt-10" id="slide-3">
+      <div class="w-64 h-64 bg-amber-100 rounded-full flex items-center justify-center mb-10 shadow-inner">
+        <i class="fa-solid fa-shield-halved text-7xl text-amber-600"></i>
+      </div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">Aman & Terpercaya</h2>
+      <p class="text-sm text-gray-500 leading-relaxed">
+        Data Anda dilindungi oleh enkripsi tingkat tinggi dan diawasi langsung oleh instansi terkait.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Bottom Navigation (Dots & Buttons) -->
+  <div class="px-8 pb-12 z-20">
+    <!-- Indicators -->
+    <div class="flex justify-center gap-2 mb-8" id="dots-container">
+      <div class="w-2 h-2 rounded-full bg-[#064E3B] transition-all" id="dot-1"></div>
+      <div class="w-2 h-2 rounded-full bg-gray-300 transition-all" id="dot-2"></div>
+      <div class="w-2 h-2 rounded-full bg-gray-300 transition-all" id="dot-3"></div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex flex-col gap-3">
+      <button id="next-btn" class="w-full bg-[#064E3B] hover:bg-[#043327] text-white font-bold py-4 rounded-2xl transition-colors shadow-lg">
+        Selanjutnya
+      </button>
+      <a href="login.html" id="start-btn" class="hidden w-full bg-[#064E3B] hover:bg-[#043327] text-white font-bold py-4 rounded-2xl transition-colors shadow-lg text-center">
+        Mulai Sekarang
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const nextBtn = document.getElementById('next-btn');
+  const startBtn = document.getElementById('start-btn');
+  
+  nextBtn.addEventListener('click', () => {
+    if (currentSlide < slides.length - 1) {
+      currentSlide++;
+      updateCarousel();
+    }
+  });
+
+  function updateCarousel() {
+    // Move slides
+    slides.forEach((slide) => {
+      slide.style.transform = `translateX(-${currentSlide * 100}%)`;
+    });
+    
+    // Update dots
+    for(let i=0; i<3; i++) {
+      const dot = document.getElementById(`dot-${i+1}`);
+      if(i === currentSlide) {
+        dot.classList.remove('bg-gray-300');
+        dot.classList.add('bg-[#064E3B]', 'w-4');
+      } else {
+        dot.classList.add('bg-gray-300');
+        dot.classList.remove('bg-[#064E3B]', 'w-4');
+      }
+    }
+
+    // Toggle buttons on last slide
+    if (currentSlide === slides.length - 1) {
+      nextBtn.classList.add('hidden');
+      startBtn.classList.remove('hidden');
+    } else {
+      nextBtn.classList.remove('hidden');
+      startBtn.classList.add('hidden');
+    }
+  }
+</script>
+
+</body>
+</html>

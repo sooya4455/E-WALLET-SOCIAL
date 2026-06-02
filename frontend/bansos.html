@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>E-Wallet Social - Detail Bansos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style data-purpose="typography">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      /* Light gray background */
+      color: #1E293B;
+      /* Slate 800 */
+    }
+  </style>
+  <style data-purpose="custom-utilities">
+    /* Hide scrollbar for cleaner look */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .mobile-container {
+      width: 414px;
+      height: 844px;
+      margin: 0 auto;
+      background-color: #F8FAFC;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      border: 8px solid #1e293b;
+      border-radius: 40px;
+    }
+  </style>
+</head>
+
+<body class="antialiased flex justify-center items-center min-h-screen bg-gray-100">
+  <!-- Mobile Device Container -->
+  <div class="mobile-container flex flex-col no-scrollbar">
+    <!-- BEGIN: Header -->
+    <header class="flex justify-between items-center px-6 py-5 bg-[#F8FAFC] border-b border-gray-50 z-10 shrink-0"
+      data-purpose="top-navigation">
+      <div class="flex items-center gap-4">
+        <a href="javascript:void(0)" id="btn-back-bansos-list"
+          class="hidden text-slate-700 hover:text-slate-900 transition-colors">
+          <i class="fa-solid fa-arrow-left text-xl"></i>
+        </a>
+        <div>
+          <h1 class="text-lg font-bold text-slate-800 leading-tight">Detail Bansos</h1>
+          <p id="program-subtitle" class="text-xs font-semibold text-slate-500">Program Bantuan</p>
+        </div>
+      </div>
+      <button class="text-slate-700 hover:text-slate-900 transition-colors">
+        <i class="fa-regular fa-credit-card text-xl"></i>
+      </button>
+    </header>
+    <!-- END: Header -->
+
+    <!-- BEGIN: Main Content Area -->
+    <main class="flex-1 overflow-y-auto px-6 pb-28 no-scrollbar" data-purpose="main-content">
+
+      <!-- BEGIN: List Bansos View -->
+      <div id="list-bansos-view" class="pt-2">
+        <h2 class="text-sm font-bold text-[#0F766E] mb-4">Program Bantuan Anda</h2>
+        <div class="space-y-3">
+          <!-- PKH Card -->
+          <div
+            class="bansos-card bg-white p-4 shadow-sm border border-slate-100 flex items-center gap-4 rounded-2xl cursor-pointer hover:bg-slate-50 transition-colors"
+            data-program-name="PKH Tahap 4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-users text-emerald-600 text-lg"></i>
+            </div>
+            <div class="flex-1">
+              <h4 class="font-bold text-slate-800 text-base">PKH</h4>
+              <p class="text-[11px] text-slate-500 font-medium">Program Keluarga Harapan</p>
+            </div>
+            <i class="fa-solid fa-chevron-right text-slate-400"></i>
+          </div>
+          <!-- BPNT Card -->
+          <div
+            class="bansos-card bg-white p-4 shadow-sm border border-slate-100 flex items-center gap-4 rounded-2xl cursor-pointer hover:bg-slate-50 transition-colors"
+            data-program-name="BPNT Tahap 2">
+            <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-basket-shopping text-blue-500 text-lg"></i>
+            </div>
+            <div class="flex-1">
+              <h4 class="font-bold text-slate-800 text-base">BPNT</h4>
+              <p class="text-[11px] text-slate-500 font-medium">Bantuan Pangan Non Tunai</p>
+            </div>
+            <i class="fa-solid fa-chevron-right text-slate-400"></i>
+          </div>
+        </div>
+      </div>
+      <!-- END: List Bansos View -->
+
+      <!-- BEGIN: Detail Bansos View -->
+      <div id="detail-bansos-view" class="hidden pt-2">
+        <!-- Status Card -->
+        <section id="status-card"
+          class="bg-[#11694A] rounded-2xl p-5 mb-4 text-white shadow-md relative overflow-hidden"
+          data-purpose="status-card">
+          <!-- Background decorative element -->
+          <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-5 rounded-bl-[100px]"></div>
+          <div class="flex items-center gap-2 mb-2">
+            <div class="bg-white/20 rounded-full p-1 w-6 h-6 flex items-center justify-center">
+              <i id="status-icon" class="fa-solid fa-check text-xs"></i>
+            </div>
+            <span class="text-xs font-medium text-emerald-100 uppercase tracking-wider">Status Bantuan</span>
+          </div>
+          <h2 id="status-text" class="text-3xl font-bold mb-6">Tersalurkan</h2>
+          <div class="flex justify-between items-end">
+            <div>
+              <p class="text-[10px] font-medium text-emerald-100 uppercase tracking-wider mb-1">Nominal</p>
+              <p id="bansos-amount" class="text-xl font-bold">Rp 750.000</p>
+            </div>
+            <div class="text-right">
+              <p class="text-[10px] font-medium text-emerald-100 uppercase tracking-wider mb-1">Tanggal Pencairan</p>
+              <p id="bansos-date" class="text-sm font-bold">12 Okt 2023</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tombol Bantuan (Hanya muncul jika status bermasalah/ditolak) -->
+        <!-- Saat ini di-hide (hidden), bisa di-toggle via JS -->
+        <button id="btn-hubungi-bantuan"
+          class="hidden w-full bg-[#FEE2E2] hover:bg-red-200 transition-colors text-[#991B1B] font-bold py-3.5 rounded-2xl flex items-center justify-center gap-2 mb-6">
+          <i class="fa-solid fa-headset text-lg"></i>
+          Hubungi Bantuan
+        </button>
+
+        <!-- Program Info Grid -->
+        <section class="grid grid-cols-2 gap-3 mb-6" data-purpose="program-info-grid">
+          <!-- Jenis Program Card -->
+          <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-100 flex flex-col justify-between h-24">
+            <div class="text-[#0284C7] mb-2">
+              <i class="fa-solid fa-hand-holding-heart text-xl"></i>
+            </div>
+            <div>
+              <p class="text-[10px] font-medium text-slate-500 mb-0.5">Jenis Program</p>
+              <p id="program-type" class="text-xs font-bold text-slate-800 leading-tight">Keluarga Harapan (PKH)</p>
+            </div>
+          </div>
+          <!-- Periode Card -->
+          <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-100 flex flex-col justify-between h-24">
+            <div class="text-[#0284C7] mb-2">
+              <i class="fa-regular fa-calendar text-xl"></i>
+            </div>
+            <div>
+              <p class="text-[10px] font-medium text-slate-500 mb-0.5">Periode</p>
+              <p id="program-period" class="text-xs font-bold text-slate-800 leading-tight">Okt - Des 2023</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Penerima Info Card -->
+        <section class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 mb-6" data-purpose="recipient-info">
+          <h3 class="text-sm font-bold text-[#0F766E] mb-5">Informasi Penerima</h3>
+          <div class="space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+              <span class="text-xs font-medium text-slate-500">Nama Lengkap</span>
+              <span id="recipient-name" class="text-xs font-medium text-slate-800">-</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+              <span class="text-xs font-medium text-slate-500">NIK</span>
+              <span id="recipient-nik" class="text-xs font-medium text-slate-800 tracking-widest">-</span>
+            </div>
+            <div class="flex justify-between items-center pt-1">
+              <span class="text-xs font-medium text-slate-500">Metode Salur</span>
+              <span class="text-xs font-medium text-slate-800">Transfer Rekening E-Wallet</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- BEGIN: Tips Amanah (Integrated from Option 2) -->
+        <section class="bg-[#E9F5EE] rounded-2xl p-4 border border-[#D1EAD9] flex items-start space-x-3 mb-6"
+          data-purpose="tips-section">
+          <div class="text-emerald-700 flex-shrink-0 mt-0.5">
+            <i class="fa-regular fa-lightbulb text-lg"></i>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold mb-1 text-[#064E3B]">Tips Amanah</h3>
+            <p class="text-[11px] leading-relaxed text-[#064E3B]">
+              Gunakan dana bantuan untuk kebutuhan pokok dan pendidikan. Simpan sisa dana di 'Tabungan Receh' untuk masa
+              depan yang lebih baik.
+            </p>
+          </div>
+        </section>
+        <!-- END: Tips Amanah -->
+
+        <!-- Riwayat Bantuan Section -->
+        <section class="mb-6" data-purpose="history-section">
+          <div class="flex justify-between items-center mb-4 px-1">
+            <h3 class="text-sm font-bold text-[#0F766E]">Riwayat Bantuan</h3>
+            <a class="text-xs font-medium text-[#0284C7] hover:underline" href="#">Lihat Semua</a>
+          </div>
+          <div id="bansos-history-list" class="space-y-3">
+            <!-- Will be populated by JS -->
+          </div>
+        </section>
+
+      </div> <!-- END: Detail Bansos View -->
+    </main>
+    <!-- END: Main Content Area -->
+
+    <!-- BEGIN: Bottom Navigation -->
+    <nav
+      class="absolute bottom-0 left-0 right-0 w-full bg-white border-t border-slate-100 px-6 py-2 pb-6 flex justify-between items-center z-50 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]"
+      data-purpose="bottom-navigation">
+      <!-- Beranda -->
+      <a class="flex flex-col items-center justify-center text-slate-400 hover:text-primary transition-colors w-16"
+        href="dashboard.html">
+        <i class="fa-solid fa-house text-xl"></i>
+        <span class="text-[10px] font-medium">Beranda</span>
+      </a>
+
+      <!-- Bansos (Active) -->
+      <a class="flex flex-col items-center justify-center text-white bg-[#11694A] rounded-2xl px-5 py-2 transition-colors -mt-4 shadow-md w-20"
+        href="bansos.html">
+        <i class="fa-solid fa-hand-holding-heart text-xl"></i>
+        <span class="text-[10px] font-bold">Bansos</span>
+      </a>
+
+      <!-- Receh -->
+      <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#11694A] transition-colors w-16"
+        href="tabungan.html">
+        <i class="fa-solid fa-piggy-bank text-xl"></i>
+        <span class="text-[10px] font-medium">Receh</span>
+      </a>
+
+      <!-- Profil -->
+      <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#11694A] transition-colors w-16"
+        href="profil.html">
+        <i class="fa-regular fa-user text-xl"></i>
+        <span class="text-[10px] font-medium">Profil</span>
+      </a>
+    </nav>
+    <!-- END: Bottom Navigation -->
+  </div>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
